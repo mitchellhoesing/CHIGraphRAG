@@ -30,12 +30,12 @@ Models are configured in `settings.yaml`: `gpt-4o-mini` for chat/extraction and 
 
 ## Setup
 
-1. Create and activate a virtual environment, then install GraphRAG:
+1. Create and activate a virtual environment, then install dependencies:
 
    ```powershell
    python -m venv .venv
    .venv\Scripts\Activate.ps1
-   pip install graphrag
+   pip install -r requirements.txt
    ```
 
 2. Create a `.env` file in the project root with your OpenAI API key:
