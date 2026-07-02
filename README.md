@@ -20,6 +20,9 @@ Models are configured in `settings.yaml`: `gpt-4o-mini` for chat/extraction and 
 ```
 ├── settings.yaml   # GraphRAG pipeline configuration
 ├── prompts/        # Prompts for extraction, summarization, and search
+├── src/            # Helper scripts (run_query.py: query + save results)
+├── tests/          # pytest suite for the helper scripts
+├── results/        # Saved query answers (timestamped markdown)
 ├── input/          # Source corpus: CHI paper full texts (.txt)
 ├── output/         # Indexed artifacts (parquet tables, LanceDB vectors)
 ├── cache/          # LLM call cache (avoids re-billing on re-runs)
@@ -56,7 +59,18 @@ graphrag index --root .
 
 Indexing makes many LLM calls and can take a while for the full corpus. Completed calls are cached in `cache/`, so interrupted or repeated runs only pay for what's new.
 
-### Query the index
+### Query the index (and save the answer)
+
+`src/run_query.py` wraps `graphrag query` and saves each answer to a timestamped
+markdown file in `results/`, alongside the question and method that produced it:
+
+```powershell
+python src\run_query.py "What are the major research themes in VR interaction?"
+python src\run_query.py --method local "What does the research say about VR sickness for cyclists?"
+python src\run_query.py --community-level 1 "Cheaper global search for iterating on phrasing"
+```
+
+To query without saving, use the `graphrag` CLI directly:
 
 ```powershell
 # Global search: broad questions across the whole corpus
